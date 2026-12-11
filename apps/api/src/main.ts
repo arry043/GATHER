@@ -1,0 +1,61 @@
+import 'reflect-metadata';
+import { randomUUID } from 'node:crypto';
+import { Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { NestFactory } from '@nestjs/core';
+import cookieParser from 'cookie-parser';
+import type { NextFunction, Request, Response } from 'express';
+import { AppModule } from './app.module';
+import { GlobalExceptionFilter } from './common/filters/http-exception.filter';
+import type { ApiEnv } from './config/env.validation';
+
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create(AppModule);
+  app.enableShutdownHooks();
+
+  const configService = app.get(ConfigService<ApiEnv, true>);
+  const port = configService.get('PORT', { infer: true });
+  const apiPrefix = configService.get('API_PREFIX', { infer: true });
+  const appUrl = configService.get('APP_URL', { infer: true });
+  const httpLogger = new Logger('HTTP');
+
+  app.use(cookieParser());
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const incomingId = req.get('x-request-id');
+    const requestId =
+      incomingId && incomingId.length <= 128 ? incomingId : randomUUID();
+    const start = Date.now();
+
+    res.setHeader('X-Request-Id', requestId);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-DNS-Prefetch-Control', 'off');
+
+    res.on('finish', () => {
+      httpLogger.log(
+        JSON.stringify({
+          requestId,
+          method: req.method,
+          path: req.originalUrl.split('?')[0],
+          statusCode: res.statusCode,
+          durationMs: Date.now() - start,
+        }),
+      );
+    });
+
+    next();
+  });
+
+  app.useGlobalFilters(new GlobalExceptionFilter());
+  app.setGlobalPrefix(apiPrefix.replace(/^\//, ''));
+  app.enableCors({
+    origin: appUrl,
+    credentials: true,
+  });
+
+  await app.listen(port);
+  Logger.log(`GATHER API listening on http://localhost:${port}${apiPrefix}`, 'Bootstrap');
+}
+
+void bootstrap();

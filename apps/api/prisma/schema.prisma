@@ -1,0 +1,670 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PLATFORM_ADMIN
+  ORGANIZATION_OWNER
+  ORGANIZATION_ADMIN
+  EVENT_MANAGER
+  VIEWER
+  ORGANIZATION_MEMBER
+}
+
+enum EventType {
+  ONLINE
+  OFFLINE
+  HYBRID
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+  ARCHIVED
+}
+
+enum EventVisibility {
+  PUBLIC
+  UNLISTED
+}
+
+enum LandingPageTemplate {
+  EDITORIAL
+  CONFERENCE
+  CREATIVE
+}
+
+enum LandingPageSectionType {
+  HERO
+  OVERVIEW
+  ABOUT
+  SPEAKERS
+  SCHEDULE
+  VENUE
+  ONLINE_INFO
+  SPONSORS
+  GALLERY
+  FAQ
+  CONTACT
+  CTA
+  FOOTER
+}
+
+enum RegistrationFieldType {
+  SHORT_TEXT
+  LONG_TEXT
+  EMAIL
+  PHONE
+  NUMBER
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  DROPDOWN
+  CHECKBOX
+  RADIO
+  DATE
+  TIME
+  FILE
+}
+
+enum TicketKind {
+  FREE
+}
+
+enum RegistrationStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model SystemHealthCheck {
+  id        String   @id @default(uuid()) @db.Uuid
+  checkedAt DateTime @default(now()) @map("checked_at")
+
+  @@map("system_health_checks")
+}
+
+model User {
+  id              String    @id @default(uuid()) @db.Uuid
+  email           String    @unique
+  fullName        String    @map("full_name")
+  passwordHash    String    @map("password_hash")
+  emailVerified   Boolean   @default(false) @map("email_verified")
+  emailVerifiedAt DateTime? @map("email_verified_at")
+  isPlatformAdmin Boolean   @default(false) @map("is_platform_admin")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  memberships         OrganizationMember[]
+  sessions            Session[]
+  verificationTokens  VerificationToken[]
+  passwordResetTokens PasswordResetToken[]
+
+  @@map("users")
+}
+
+model Organization {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  slug         String   @unique
+  logoUrl      String?  @map("logo_url")
+  description  String?
+  contactEmail String?  @map("contact_email")
+  contactPhone String?  @map("contact_phone")
+  websiteUrl   String?  @map("website_url")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  members      OrganizationMember[]
+  events       Event[]
+  subscription OrganizationSubscription?
+  usageRecords UsageRecord[]
+  billingLogs  BillingHistory[]
+
+  @@map("organizations")
+}
+
+model OrganizationMember {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  role           Role     @default(ORGANIZATION_MEMBER)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@map("organization_members")
+}
+
+model Session {
+  id                   String    @id @default(uuid()) @db.Uuid
+  userId               String    @map("user_id") @db.Uuid
+  tokenHash            String    @unique @map("token_hash")
+  activeOrganizationId String?   @map("active_organization_id") @db.Uuid
+  expiresAt            DateTime  @map("expires_at")
+  revokedAt            DateTime? @map("revoked_at")
+  ipAddress            String?   @map("ip_address")
+  userAgent            String?   @map("user_agent")
+  createdAt            DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("verification_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model EmailOutbox {
+  id           String    @id @default(uuid()) @db.Uuid
+  toEmail      String    @map("to_email")
+  subject      String
+  template     String
+  payload      Json
+  status       String    @default("PENDING")
+  provider     String    @default("DEV_OUTBOX")
+  retryCount   Int       @default(0) @map("retry_count")
+  nextRetryAt  DateTime? @map("next_retry_at")
+  errorMessage String?   @map("error_message")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  sentAt       DateTime? @map("sent_at")
+
+  @@index([toEmail])
+  @@map("email_outbox")
+}
+
+model Event {
+  id                  String          @id @default(uuid()) @db.Uuid
+  organizationId      String          @map("organization_id") @db.Uuid
+  title               String
+  slug                String          @unique
+  shortDescription    String?         @map("short_description")
+  fullDescription     String?         @map("full_description")
+  coverImageUrl       String?         @map("cover_image_url")
+  coverImagePublicId  String?         @map("cover_image_public_id")
+  eventLogoUrl        String?         @map("event_logo_url")
+  promotionalVideoUrl String?         @map("promotional_video_url")
+  category            String?
+  type                EventType       @default(OFFLINE)
+  status              EventStatus     @default(DRAFT)
+  visibility          EventVisibility @default(PUBLIC)
+  venueName           String?         @map("venue_name")
+  venueAddress        String?         @map("venue_address")
+  venueCity           String?         @map("venue_city")
+  venueCountry        String?         @map("venue_country")
+  onlinePlatform      String?         @map("online_platform")
+  onlineUrl           String?         @map("online_url")
+  onlineInstructions  String?         @map("online_instructions")
+  startAt             DateTime        @map("start_at")
+  endAt               DateTime        @map("end_at")
+  timezone            String          @default("UTC")
+  organizerName       String?         @map("organizer_name")
+  contactEmail        String?         @map("contact_email")
+  contactPhone        String?         @map("contact_phone")
+  registrationOpen    Boolean         @default(true) @map("registration_open")
+  registrationStartAt DateTime?       @map("registration_start_at")
+  registrationEndAt   DateTime?       @map("registration_end_at")
+  maxCapacity         Int?            @map("max_capacity")
+  registeredCount     Int             @default(0) @map("registered_count")
+  publishedAt         DateTime?       @map("published_at")
+  cancelledAt         DateTime?       @map("cancelled_at")
+  cancellationReason  String?         @map("cancellation_reason")
+  completedAt         DateTime?       @map("completed_at")
+  archivedAt          DateTime?       @map("archived_at")
+  moderatedAt         DateTime?       @map("moderated_at")
+  moderationReason    String?         @map("moderation_reason")
+  createdAt           DateTime        @default(now()) @map("created_at")
+  updatedAt           DateTime        @updatedAt @map("updated_at")
+
+  organization     Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  media            EventMedia[]
+  landingPage      LandingPage?
+  registrationForm RegistrationForm?
+  tickets          TicketCategory[]
+  registrations    Registration[]
+  reports          EventReport[]
+  waitlistEntries  WaitlistEntry[]
+
+  @@index([organizationId, status])
+  @@index([status, visibility])
+  @@index([startAt])
+  @@map("events")
+}
+
+model EventMedia {
+  id             String   @id @default(uuid()) @db.Uuid
+  eventId        String   @map("event_id") @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  url            String
+  publicId       String   @map("public_id")
+  mimeType       String   @map("mime_type")
+  sizeBytes      Int      @map("size_bytes")
+  caption        String?
+  position       Int      @default(0)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@map("event_media")
+}
+
+model LandingPage {
+  id             String              @id @default(uuid()) @db.Uuid
+  eventId        String              @unique @map("event_id") @db.Uuid
+  organizationId String              @map("organization_id") @db.Uuid
+  template       LandingPageTemplate @default(EDITORIAL)
+  theme          Json
+  createdAt      DateTime            @default(now()) @map("created_at")
+  updatedAt      DateTime            @updatedAt @map("updated_at")
+
+  event    Event                @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  sections LandingPageSection[]
+
+  @@index([organizationId])
+  @@map("landing_pages")
+}
+
+model LandingPageSection {
+  id            String                 @id @default(uuid()) @db.Uuid
+  landingPageId String                 @map("landing_page_id") @db.Uuid
+  type          LandingPageSectionType
+  order         Int
+  visible       Boolean                @default(true)
+  content       Json
+  appearance    Json
+  createdAt     DateTime               @default(now()) @map("created_at")
+  updatedAt     DateTime               @updatedAt @map("updated_at")
+
+  landingPage LandingPage @relation(fields: [landingPageId], references: [id], onDelete: Cascade)
+
+  @@index([landingPageId, order])
+  @@map("landing_page_sections")
+}
+
+model RegistrationForm {
+  id             String   @id @default(uuid()) @db.Uuid
+  eventId        String   @unique @map("event_id") @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  title          String   @default("Attendee registration")
+  description    String?
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  event  Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  fields RegistrationField[]
+
+  @@index([organizationId])
+  @@map("registration_forms")
+}
+
+model RegistrationField {
+  id              String                @id @default(uuid()) @db.Uuid
+  formId          String                @map("form_id") @db.Uuid
+  type            RegistrationFieldType
+  label           String
+  description     String?
+  placeholder     String?
+  required        Boolean               @default(false)
+  visible         Boolean               @default(true)
+  defaultValue    String?               @map("default_value")
+  position        Int
+  validationRules Json                  @default("{}") @map("validation_rules")
+  createdAt       DateTime              @default(now()) @map("created_at")
+  updatedAt       DateTime              @updatedAt @map("updated_at")
+
+  form    RegistrationForm          @relation(fields: [formId], references: [id], onDelete: Cascade)
+  options RegistrationFieldOption[]
+
+  @@index([formId, position])
+  @@map("registration_fields")
+}
+
+model RegistrationFieldOption {
+  id       String @id @default(uuid()) @db.Uuid
+  fieldId  String @map("field_id") @db.Uuid
+  label    String
+  value    String
+  position Int
+
+  field RegistrationField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([fieldId, position])
+  @@map("registration_field_options")
+}
+
+model UploadedRegistrationFile {
+  id             String   @id @default(uuid()) @db.Uuid
+  eventId        String   @map("event_id") @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  url            String
+  publicId       String   @map("public_id")
+  originalName   String   @map("original_name")
+  mimeType       String   @map("mime_type")
+  sizeBytes      Int      @map("size_bytes")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([eventId])
+  @@map("uploaded_registration_files")
+}
+
+model TicketCategory {
+  id                  String     @id @default(uuid()) @db.Uuid
+  eventId             String     @map("event_id") @db.Uuid
+  organizationId      String     @map("organization_id") @db.Uuid
+  name                String
+  description         String?
+  kind                TicketKind @default(FREE)
+  quantityTotal       Int        @map("quantity_total")
+  quantityRegistered  Int        @default(0) @map("quantity_registered")
+  maxPerOrder         Int        @default(1) @map("max_per_order")
+  registrationStartAt DateTime?  @map("registration_start_at")
+  registrationEndAt   DateTime?  @map("registration_end_at")
+  isActive            Boolean    @default(true) @map("is_active")
+  position            Int        @default(0)
+  createdAt           DateTime   @default(now()) @map("created_at")
+  updatedAt           DateTime   @updatedAt @map("updated_at")
+
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registrations Registration[]
+
+  @@index([eventId, position])
+  @@index([organizationId])
+  @@map("ticket_categories")
+}
+
+model Registration {
+  id               String             @id @default(uuid()) @db.Uuid
+  referenceCode    String             @unique @map("reference_code")
+  eventId          String             @map("event_id") @db.Uuid
+  organizationId   String             @map("organization_id") @db.Uuid
+  ticketCategoryId String             @map("ticket_category_id") @db.Uuid
+  quantity         Int                @default(1)
+  participantName  String?            @map("participant_name")
+  participantEmail String?            @map("participant_email")
+  participantPhone String?            @map("participant_phone")
+  status           RegistrationStatus @default(CONFIRMED)
+  checkedInAt      DateTime?          @map("checked_in_at")
+  idempotencyKey   String             @map("idempotency_key")
+  requestHash      String             @map("request_hash")
+  ipAddress        String?            @map("ip_address")
+  userAgent        String?            @map("user_agent")
+  submittedAt      DateTime           @default(now()) @map("submitted_at")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  updatedAt        DateTime           @updatedAt @map("updated_at")
+
+  event          Event                  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketCategory TicketCategory         @relation(fields: [ticketCategoryId], references: [id])
+  responses      RegistrationResponse[]
+  digitalTicket  DigitalTicket?
+  checkInRecord  CheckInRecord?
+
+  @@unique([eventId, idempotencyKey])
+  @@index([eventId, status])
+  @@index([organizationId, submittedAt])
+  @@index([organizationId])
+  @@map("registrations")
+}
+
+model RegistrationResponse {
+  id             String                @id @default(uuid()) @db.Uuid
+  registrationId String                @map("registration_id") @db.Uuid
+  fieldId        String                @map("field_id") @db.Uuid
+  fieldLabel     String                @map("field_label")
+  fieldType      RegistrationFieldType @map("field_type")
+  valueJson      Json                  @map("value_json")
+  createdAt      DateTime              @default(now()) @map("created_at")
+
+  registration Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+
+  @@index([registrationId])
+  @@map("registration_responses")
+}
+
+model DigitalTicket {
+  id              String   @id @default(uuid()) @db.Uuid
+  registrationId  String   @unique @map("registration_id") @db.Uuid
+  eventId         String   @map("event_id") @db.Uuid
+  organizationId  String   @map("organization_id") @db.Uuid
+  ticketReference String   @unique @map("ticket_reference")
+  qrTokenHash     String   @unique @map("qr_token_hash")
+  accessTokenHash String   @unique @map("access_token_hash")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  registration  Registration   @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  checkInRecord CheckInRecord?
+
+  @@index([eventId])
+  @@map("digital_tickets")
+}
+
+model CheckInRecord {
+  id              String   @id @default(uuid()) @db.Uuid
+  registrationId  String   @unique @map("registration_id") @db.Uuid
+  digitalTicketId String   @unique @map("digital_ticket_id") @db.Uuid
+  eventId         String   @map("event_id") @db.Uuid
+  organizationId  String   @map("organization_id") @db.Uuid
+  staffUserId     String   @map("staff_user_id") @db.Uuid
+  staffName       String   @map("staff_name")
+  method          String   @default("MANUAL_REF")
+  checkedInAt     DateTime @default(now()) @map("checked_in_at")
+
+  registration  Registration  @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  digitalTicket DigitalTicket @relation(fields: [digitalTicketId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, checkedInAt])
+  @@map("check_in_records")
+}
+
+model EventReport {
+  id               String    @id @default(uuid()) @db.Uuid
+  eventId          String    @map("event_id") @db.Uuid
+  reporterEmail    String    @map("reporter_email")
+  reason           String
+  details          String
+  status           String    @default("OPEN")
+  adminNotes       String?   @map("admin_notes")
+  resolvedByUserId String?   @map("resolved_by_user_id") @db.Uuid
+  resolvedAt       DateTime? @map("resolved_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@map("event_reports")
+}
+
+model AdminActivityLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  actorUserId String   @map("actor_user_id") @db.Uuid
+  actorEmail  String   @map("actor_email")
+  action      String
+  targetType  String   @map("target_type")
+  targetId    String   @map("target_id")
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("admin_activity_logs")
+}
+
+model WaitlistEntry {
+  id               String    @id @default(uuid()) @db.Uuid
+  eventId          String    @map("event_id") @db.Uuid
+  organizationId   String    @map("organization_id") @db.Uuid
+  ticketCategoryId String?   @map("ticket_category_id") @db.Uuid
+  email            String
+  fullName         String    @map("full_name")
+  status           String    @default("WAITING")
+  position         Int
+  promotedAt       DateTime? @map("promoted_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, email])
+  @@index([eventId, status, position])
+  @@map("waitlist_entries")
+}
+
+model TeamInvitation {
+  id              String    @id @default(uuid()) @db.Uuid
+  organizationId  String    @map("organization_id") @db.Uuid
+  email           String
+  role            Role      @default(ORGANIZATION_MEMBER)
+  tokenHash       String    @unique @map("token_hash")
+  status          String    @default("PENDING")
+  invitedByUserId String    @map("invited_by_user_id") @db.Uuid
+  expiresAt       DateTime  @map("expires_at")
+  acceptedAt      DateTime? @map("accepted_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  @@index([organizationId, status])
+  @@map("team_invitations")
+}
+
+model Notification {
+  id             String    @id @default(uuid()) @db.Uuid
+  organizationId String    @map("organization_id") @db.Uuid
+  type           String
+  title          String
+  message        String
+  eventId        String?   @map("event_id") @db.Uuid
+  readAt         DateTime? @map("read_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  @@index([organizationId, createdAt])
+  @@map("notifications")
+}
+
+model ActivityLog {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  actorUserId    String?  @map("actor_user_id") @db.Uuid
+  actorName      String?  @map("actor_name")
+  action         String
+  targetType     String   @map("target_type")
+  targetId       String   @map("target_id")
+  metadata       Json     @default("{}")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([organizationId, createdAt])
+  @@map("activity_logs")
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  TRIALING
+  PAST_DUE
+  CANCELLED
+}
+
+model Plan {
+  id                       String   @id @default(uuid()) @db.Uuid
+  code                     String   @unique
+  name                     String
+  description              String?
+  monthlyPriceCents        Int      @default(0) @map("monthly_price_cents")
+  maxEvents                Int      @map("max_events")
+  maxRegistrationsPerEvent Int      @map("max_registrations_per_event")
+  maxTeamMembers           Int      @map("max_team_members")
+  maxStorageBytes          BigInt   @map("max_storage_bytes")
+  isDefault                Boolean  @default(false) @map("is_default")
+  isActive                 Boolean  @default(true) @map("is_active")
+  createdAt                DateTime @default(now()) @map("created_at")
+  updatedAt                DateTime @updatedAt @map("updated_at")
+
+  subscriptions OrganizationSubscription[]
+
+  @@map("plans")
+}
+
+model OrganizationSubscription {
+  id                 String             @id @default(uuid()) @db.Uuid
+  organizationId     String             @unique @map("organization_id") @db.Uuid
+  planId             String             @map("plan_id") @db.Uuid
+  status             SubscriptionStatus @default(ACTIVE)
+  trialEndsAt        DateTime?          @map("trial_ends_at")
+  currentPeriodStart DateTime           @default(now()) @map("current_period_start")
+  currentPeriodEnd   DateTime?          @map("current_period_end")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  plan           Plan             @relation(fields: [planId], references: [id])
+  billingHistory BillingHistory[]
+
+  @@index([planId])
+  @@map("organization_subscriptions")
+}
+
+model UsageRecord {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  metric         String
+  value          BigInt   @default(0)
+  periodStart    DateTime @default(now()) @map("period_start")
+  periodEnd      DateTime? @map("period_end")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, metric])
+  @@map("usage_records")
+}
+
+model BillingHistory {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  subscriptionId String   @map("subscription_id") @db.Uuid
+  planCode       String   @map("plan_code")
+  amountCents    Int      @default(0) @map("amount_cents")
+  currency       String   @default("USD")
+  status         String   @default("RECORDED")
+  description    String
+  recordedAt     DateTime @default(now()) @map("recorded_at")
+
+  organization Organization             @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  subscription OrganizationSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, recordedAt])
+  @@map("billing_history")
+}
