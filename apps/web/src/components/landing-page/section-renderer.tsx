@@ -1,3 +1,5 @@
+'use client';
+
 import * as React from 'react';
 import type {
   EventDto,
@@ -119,7 +121,7 @@ export function SectionRenderer({
               {content.primaryCtaLabel ? (
                 <a
                   href={content.primaryCtaHref || '#cta'}
-                  onClick={(e) => (onSelect ? e.preventDefault() : undefined)}
+                  onClick={onSelect ? (e) => e.preventDefault() : undefined}
                   className={getButtonClass(appearance.buttonStyle, appearance.background, theme)}
                 >
                   {content.primaryCtaLabel}
@@ -128,7 +130,7 @@ export function SectionRenderer({
               {content.secondaryCtaLabel ? (
                 <a
                   href={content.secondaryCtaHref || '#schedule'}
-                  onClick={(e) => (onSelect ? e.preventDefault() : undefined)}
+                  onClick={onSelect ? (e) => e.preventDefault() : undefined}
                   className={getButtonClass('secondary', appearance.background, theme)}
                 >
                   {content.secondaryCtaLabel}
@@ -160,7 +162,7 @@ export function SectionRenderer({
               >
                 <a
                   href={content.primaryCtaHref || '#register'}
-                  onClick={(e) => (onSelect ? e.preventDefault() : undefined)}
+                  onClick={onSelect ? (e) => e.preventDefault() : undefined}
                   className={getButtonClass(appearance.buttonStyle, appearance.background, theme)}
                 >
                   {content.primaryCtaLabel}
