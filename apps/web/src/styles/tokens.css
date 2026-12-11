@@ -1,0 +1,68 @@
+:root {
+  /* Colors — GATHER Editorial Event SaaS (97% achromatic + single Blush Peach accent) */
+  --color-ink-black: #17191c;
+  --color-paper-white: #ffffff;
+  --color-mist-gray: #f2f2f3;
+  --color-fog-white: #fafafb;
+  --color-slate-gray: #6c707a;
+  --color-ash-gray: #6b6b6d;
+  --color-smoke-gray: #a3a6af;
+  --color-blush-peach: #fbe1d1;
+  --color-sienna-brown: #5d2a1a;
+  --color-hairline: #ececec;
+
+  /* Semantic Color Aliases */
+  --color-primary: var(--color-ink-black);
+  --color-on-primary: var(--color-paper-white);
+  --color-surface: var(--color-paper-white);
+  --color-on-surface: var(--color-ink-black);
+  --color-surface-container: var(--color-mist-gray);
+  --color-on-surface-container: var(--color-ink-black);
+  --color-surface-container-low: var(--color-fog-white);
+  --color-accent: var(--color-blush-peach);
+  --color-on-accent: var(--color-sienna-brown);
+  --color-outline: var(--color-hairline);
+
+  /* Spacing Scale (4px base unit) */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-124: 124px;
+  --spacing-128: 128px;
+  --spacing-160: 160px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-subtle: 0 0 0 1px rgba(4, 23, 43, 0.05), 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+  --shadow-elevated:
+    0 0 0 1px rgba(4, 23, 43, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Motion */
+  --duration-state-change: 100ms;
+  --duration-surface-enter: 220ms;
+  --duration-surface-exit: 150ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* Layout */
+  --container-max-width: 1200px;
+  --sidebar-width: 240px;
+}
