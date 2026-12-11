@@ -1,0 +1,32 @@
+{
+  "name": "gather",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GATHER — Editorial Event Management & Registration SaaS",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:web": "npm --workspace=@gather/web run dev",
+    "dev:api": "npm --workspace=@gather/api run dev",
+    "build": "npm --workspace=@gather/shared run build && npm --workspace=@gather/api run build && npm --workspace=@gather/web run build",
+    "lint": "npm --workspace=@gather/shared run lint && npm --workspace=@gather/api run lint && npm --workspace=@gather/web run lint",
+    "typecheck": "npm --workspace=@gather/shared run typecheck && npm --workspace=@gather/api run typecheck && npm --workspace=@gather/web run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "npm --workspace=@gather/api run db:generate",
+    "db:push": "npm --workspace=@gather/api run db:push",
+    "db:migrate": "npm --workspace=@gather/api run db:migrate"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
