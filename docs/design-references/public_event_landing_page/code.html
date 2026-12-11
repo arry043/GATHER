@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Technology Summit 2027 — GATHER</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-black': '#17191c',
+        'paper-white': '#ffffff',
+        'mist-gray': '#f2f2f3',
+        'fog-white': '#fafafb',
+        'slate-gray': '#6c707a',
+        'ash-gray': '#6b6b6d',
+        'smoke-gray': '#a3a6af',
+        'blush-peach': '#fbe1d1',
+        'sienna-brown': '#5d2a1a',
+        'hairline': '#ececec',
+        'light-primary': '#17191c',
+        'light-on-primary': '#ffffff',
+        'light-surface': '#ffffff',
+        'light-on-surface': '#17191c',
+        'light-surface-container': '#f2f2f3',
+        'light-on-surface-container': '#17191c',
+        'light-surface-container-low': '#fafafb',
+        'light-accent': '#fbe1d1',
+        'light-on-accent': '#5d2a1a',
+        'light-outline': '#ececec',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        's4': '4px',
+        's8': '8px',
+        's12': '12px',
+        's16': '16px',
+        's20': '20px',
+        's24': '24px',
+        's28': '28px',
+        's32': '32px',
+        's40': '40px',
+        's64': '64px',
+        's80': '80px',
+        's96': '96px',
+        's124': '124px',
+        's128': '128px',
+        's160': '160px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'heading': ['"Source Serif 4"', 'sans-serif'],
+        'subheading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['90px', { lineHeight: '1.3', letterSpacing: '-2.25px', fontWeight: '400' }],
+        'display-mobile': ['32px', { lineHeight: '1.25', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'heading-lg': ['64px', { lineHeight: '1.3', letterSpacing: '-0.96px', fontWeight: '400' }],
+        'heading-lg-mobile': ['28px', { lineHeight: '1.25', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'heading': ['44px', { lineHeight: '1.3', letterSpacing: '-0.66px', fontWeight: '400' }],
+        'heading-mobile': ['24px', { lineHeight: '1.3', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'heading-sm': ['26px', { lineHeight: '1.18', letterSpacing: '-0.23px', fontWeight: '500' }],
+        'subheading': ['22px', { lineHeight: '1.5', letterSpacing: '-0.16px', fontWeight: '400' }],
+        'body-lg': ['20px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['17px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.45', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['15px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Source+Code+Pro:wght@400&amp;family=Source+Serif+4:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-paper-white text-ink-black font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Event Navigation -->
+  <header class="w-full max-w-[1200px] mx-auto px-s32 py-s24 flex items-center justify-between gap-s24">
+    <div class="flex items-center gap-s12">
+      <div class="w-s32 h-s32 rounded-full bg-blush-peach text-sienna-brown flex items-center justify-center font-label text-label-sm font-medium">TI</div>
+      <span class="font-body text-body-md font-medium text-ink-black">Tech Innovators Society</span>
+    </div>
+
+    <nav aria-label="Event sections" class="hidden md:flex items-center gap-s32">
+      <a href="#about" class="font-body text-body-md text-ink-black hover:underline">About</a>
+      <a href="#schedule" class="font-body text-body-md text-ink-black hover:underline">Schedule</a>
+      <a href="#speakers" class="font-body text-body-md text-ink-black hover:underline">Speakers</a>
+      <a href="#venue" class="font-body text-body-md text-ink-black hover:underline">Venue</a>
+      <a href="#tickets" class="font-body text-body-md text-ink-black hover:underline">Tickets</a>
+    </nav>
+
+    <a href="#tickets" class="rounded-full bg-ink-black text-paper-white px-s20 py-s8 font-body text-body-md hover:opacity-90">
+      Register now
+    </a>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="w-full max-w-[1200px] mx-auto px-s32 pt-s40 pb-s80 text-center flex flex-col items-center gap-s24">
+      <span class="font-label text-label-sm text-ash-gray">October 14–16, 2027 · Moscone West, San Francisco</span>
+      <h1 class="font-display text-heading-lg md:text-display text-ink-black text-balance max-w-4xl">
+        National Technology <em class="italic">Summit</em> 2027
+      </h1>
+      <p class="font-body text-body text-slate-gray max-w-prose">
+        Three days of systems architecture, applied AI research, and engineering leadership with 1,000 builders, researchers, and founders.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-s12 pt-s8">
+        <a href="#tickets" class="rounded-full bg-ink-black text-paper-white px-s24 py-s12 font-body text-body-md hover:opacity-90">Claim free pass</a>
+        <a href="#schedule" class="rounded-full border border-ink-black bg-transparent text-ink-black px-s24 py-s12 font-body text-body-md hover:bg-mist-gray">Explore schedule</a>
+      </div>
+    </section>
+
+    <!-- Highlights & About (Fog White) -->
+    <section id="about" class="w-full bg-fog-white py-s80">
+      <div class="max-w-[1200px] mx-auto px-s32 grid grid-cols-1 lg:grid-cols-12 gap-s40 items-start">
+        <div class="lg:col-span-5">
+          <span class="font-label text-label-sm text-ash-gray block mb-s8">About the event</span>
+          <h2 class="font-heading text-heading text-ink-black mb-s16">Built for practitioners, not hype.</h2>
+          <p class="font-body text-body text-slate-gray">
+            Every session is peer-reviewed by principal engineers and university researchers. Expect live architecture teardowns, benchmark reviews, and open Q&amp;A.
+          </p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-s20">
+          <article class="rounded-2xl bg-mist-gray p-s24">
+            <p class="font-subheading text-heading-sm text-ink-black tabular-nums mb-s4">24 Sessions</p>
+            <p class="font-body text-body-md text-ink-black">Four parallel tracks covering distributed systems, ML infrastructure, and product craft.</p>
+          </article>
+          <article class="rounded-2xl bg-mist-gray p-s24">
+            <p class="font-subheading text-heading-sm text-ink-black tabular-nums mb-s4">1,000 Seats</p>
+            <p class="font-body text-body-md text-ink-black">Free admission across General, Student, and VIP passes with instant QR ticketing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speakers -->
+    <section id="speakers" class="w-full bg-paper-white py-s80">
+      <div class="max-w-[1200px] mx-auto px-s32">
+        <div class="flex items-end justify-between mb-s32">
+          <div>
+            <span class="font-label text-label-sm text-ash-gray block mb-s8">Speakers</span>
+            <h2 class="font-heading text-heading text-ink-black">Featured voices</h2>
+          </div>
+          <a href="#schedule" class="font-body text-body-md text-ink-black hover:underline">Full schedule →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-s24">
+          <article class="rounded-2xl bg-fog-white border border-hairline p-s24 flex flex-col gap-s12">
+            <div class="w-s40 h-s40 rounded-full bg-blush-peach text-sienna-brown flex items-center justify-center font-label text-label-sm font-medium">AK</div>
+            <h3 class="font-body text-body-lg font-medium text-ink-black">Dr. Aris Thorne</h3>
+            <p class="font-label text-label-sm text-slate-gray">Principal Systems Architect, Future Labs</p>
+          </article>
+          <article class="rounded-2xl bg-fog-white border border-hairline p-s24 flex flex-col gap-s12">
+            <div class="w-s40 h-s40 rounded-full bg-mist-gray text-ink-black flex items-center justify-center font-label text-label-sm font-medium">NR</div>
+            <h3 class="font-body text-body-lg font-medium text-ink-black">Nadia Reyes</h3>
+            <p class="font-label text-label-sm text-slate-gray">Director of Engineering, Linear</p>
+          </article>
+          <article class="rounded-2xl bg-fog-white border border-hairline p-s24 flex flex-col gap-s12">
+            <div class="w-s40 h-s40 rounded-full bg-mist-gray text-ink-black flex items-center justify-center font-label text-label-sm font-medium">KT</div>
+            <h3 class="font-body text-body-lg font-medium text-ink-black">Kenji Takahashi</h3>
+            <p class="font-label text-label-sm text-slate-gray">Professor of AI Safety, Stanford</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticket Selection & Registration CTA -->
+    <section id="tickets" class="w-full bg-fog-white py-s80">
+      <div class="max-w-[1200px] mx-auto px-s32">
+        <div class="max-w-xl mb-s32">
+          <span class="font-label text-label-sm text-ash-gray block mb-s8">Registration</span>
+          <h2 class="font-heading text-heading text-ink-black mb-s8">Select your pass</h2>
+          <p class="font-body text-body text-slate-gray">All tickets are free. Registration closes October 12, 2027.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-s24 items-stretch">
+          <article class="rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col justify-between gap-s20 h-full">
+            <div>
+              <div class="flex items-center justify-between mb-s8">
+                <h3 class="font-body text-body-lg font-medium text-ink-black">General Pass</h3>
+                <span class="rounded-full bg-mist-gray px-s12 py-s4 font-label text-label-sm text-ink-black">FREE</span>
+              </div>
+              <p class="font-body text-body-md text-slate-gray mb-s16">Full access to all main-stage keynotes, technical tracks, and expo hall.</p>
+              <div class="w-full h-2 rounded-full bg-mist-gray overflow-hidden mb-s8">
+                <div class="h-full bg-ink-black w-4/5"></div>
+              </div>
+              <p class="font-label text-label-sm text-slate-gray tabular-nums">110 seats remaining of 750</p>
+            </div>
+            <button type="button" class="w-full rounded-full bg-ink-black text-paper-white py-s12 font-body text-body-md hover:opacity-90">Select General Pass</button>
+          </article>
+
+          <article class="rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col justify-between gap-s20 h-full">
+            <div>
+              <div class="flex items-center justify-between mb-s8">
+                <h3 class="font-body text-body-lg font-medium text-ink-black">Student Pass</h3>
+                <span class="rounded-full bg-mist-gray px-s12 py-s4 font-label text-label-sm text-ink-black">FREE</span>
+              </div>
+              <p class="font-body text-body-md text-slate-gray mb-s16">Dedicated seating for university students with valid .edu verification.</p>
+              <div class="w-full h-2 rounded-full bg-mist-gray overflow-hidden mb-s8">
+                <div class="h-full bg-ink-black w-4/5"></div>
+              </div>
+              <p class="font-label text-label-sm text-slate-gray tabular-nums">48 seats remaining of 250</p>
+            </div>
+            <button type="button" class="w-full rounded-full border border-ink-black bg-transparent text-ink-black py-s12 font-body text-body-md hover:bg-mist-gray">Select Student Pass</button>
+          </article>
+
+          <article class="rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col justify-between gap-s20 h-full">
+            <div>
+              <div class="flex items-center justify-between mb-s8">
+                <h3 class="font-body text-body-lg font-medium text-ink-black">VIP Pass</h3>
+                <span class="rounded-full bg-blush-peach px-s12 py-s4 font-label text-label-sm text-sienna-brown">FREE</span>
+              </div>
+              <p class="font-body text-body-md text-slate-gray mb-s16">Includes speaker dinner and front-row workshop access.</p>
+              <div class="w-full h-2 rounded-full bg-mist-gray overflow-hidden mb-s8">
+                <div class="h-full bg-sienna-brown w-full"></div>
+              </div>
+              <p class="font-label text-label-sm text-sienna-brown tabular-nums">Sold out · Waitlist open</p>
+            </div>
+            <button type="button" class="w-full rounded-full border border-hairline bg-mist-gray text-ink-black py-s12 font-body text-body-md hover:bg-paper-white">Join waitlist</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full border-t border-hairline bg-paper-white py-s32">
+    <div class="max-w-[1200px] mx-auto px-s32 flex flex-col sm:flex-row items-center justify-between gap-s16 font-label text-label-sm text-slate-gray">
+      <span>National Technology Summit 2027 · Hosted on GATHER</span>
+      <span>Questions? summit@techinnovators.org</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

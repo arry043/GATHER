@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organization Dashboard — GATHER</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-black': '#17191c',
+        'paper-white': '#ffffff',
+        'mist-gray': '#f2f2f3',
+        'fog-white': '#fafafb',
+        'slate-gray': '#6c707a',
+        'ash-gray': '#6b6b6d',
+        'smoke-gray': '#a3a6af',
+        'blush-peach': '#fbe1d1',
+        'sienna-brown': '#5d2a1a',
+        'hairline': '#ececec',
+        'light-primary': '#17191c',
+        'light-on-primary': '#ffffff',
+        'light-surface': '#ffffff',
+        'light-on-surface': '#17191c',
+        'light-surface-container': '#f2f2f3',
+        'light-on-surface-container': '#17191c',
+        'light-surface-container-low': '#fafafb',
+        'light-accent': '#fbe1d1',
+        'light-on-accent': '#5d2a1a',
+        'light-outline': '#ececec',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        's4': '4px',
+        's8': '8px',
+        's12': '12px',
+        's16': '16px',
+        's20': '20px',
+        's24': '24px',
+        's28': '28px',
+        's32': '32px',
+        's40': '40px',
+        's64': '64px',
+        's80': '80px',
+        's96': '96px',
+        's124': '124px',
+        's128': '128px',
+        's160': '160px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'heading': ['"Source Serif 4"', 'sans-serif'],
+        'subheading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['90px', { lineHeight: '1.3', letterSpacing: '-2.25px', fontWeight: '400' }],
+        'display-mobile': ['32px', { lineHeight: '1.25', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'heading-lg': ['64px', { lineHeight: '1.3', letterSpacing: '-0.96px', fontWeight: '400' }],
+        'heading-lg-mobile': ['28px', { lineHeight: '1.25', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'heading': ['44px', { lineHeight: '1.3', letterSpacing: '-0.66px', fontWeight: '400' }],
+        'heading-mobile': ['24px', { lineHeight: '1.3', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'heading-sm': ['26px', { lineHeight: '1.18', letterSpacing: '-0.23px', fontWeight: '500' }],
+        'subheading': ['22px', { lineHeight: '1.5', letterSpacing: '-0.16px', fontWeight: '400' }],
+        'body-lg': ['20px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['17px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.45', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['15px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Source+Code+Pro:wght@400&amp;family=Source+Serif+4:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-fog-white text-ink-black font-body antialiased flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Sidebar -->
+  <aside class="w-60 min-h-[1024px] bg-paper-white border-r border-hairline flex flex-col justify-between p-s20 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-s24">
+      <div class="flex items-center justify-between px-s8">
+        <a href="#" class="font-body text-body-lg font-medium text-ink-black">GATHER</a>
+        <span class="font-label text-label-sm text-ash-gray">Org</span>
+      </div>
+
+      <nav aria-label="Organization navigation" class="flex flex-col gap-s4">
+        <a href="#overview" class="flex items-center gap-s12 rounded-full bg-ink-black text-paper-white px-s16 py-s8 font-body text-body-md">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="#events" class="flex items-center gap-s12 rounded-full text-slate-gray hover:bg-mist-gray hover:text-ink-black px-s16 py-s8 font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+          <span>Events</span>
+        </a>
+        <a href="#participants" class="flex items-center gap-s12 rounded-full text-slate-gray hover:bg-mist-gray hover:text-ink-black px-s16 py-s8 font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">group</span>
+          <span>Participants</span>
+        </a>
+        <a href="#analytics" class="flex items-center gap-s12 rounded-full text-slate-gray hover:bg-mist-gray hover:text-ink-black px-s16 py-s8 font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+          <span>Analytics</span>
+        </a>
+        <a href="#checkin" class="flex items-center gap-s12 rounded-full text-slate-gray hover:bg-mist-gray hover:text-ink-black px-s16 py-s8 font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">qr_code_scanner</span>
+          <span>Check-in</span>
+        </a>
+        <a href="#team" class="flex items-center gap-s12 rounded-full text-slate-gray hover:bg-mist-gray hover:text-ink-black px-s16 py-s8 font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">badge</span>
+          <span>Team</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-s12 rounded-full text-slate-gray hover:bg-mist-gray hover:text-ink-black px-s16 py-s8 font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-s8 pt-s20 border-t border-hairline">
+      <a href="#help" class="flex items-center gap-s12 px-s12 py-s8 font-label text-label-sm text-slate-gray hover:text-ink-black">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">help</span>
+        <span>Help &amp; Support</span>
+      </a>
+      <div class="flex items-center gap-s12 px-s12 py-s8">
+        <div class="w-s32 h-s32 rounded-full bg-blush-peach text-sienna-brown flex items-center justify-center font-label text-label-sm font-medium shrink-0">TI</div>
+        <div class="min-w-0">
+          <p class="font-label text-label-sm font-medium text-ink-black truncate">Tech Innovators</p>
+          <p class="font-label text-label-sm text-slate-gray truncate">Logout</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Top Bar -->
+    <header class="bg-paper-white border-b border-hairline px-s32 py-s16 flex items-center justify-between gap-s24">
+      <div class="flex items-center gap-s8 font-label text-label-sm text-slate-gray">
+        <span>Organization</span>
+        <span>/</span>
+        <span class="text-ink-black font-medium">Overview</span>
+      </div>
+
+      <div class="flex items-center gap-s16">
+        <div class="relative w-64 hidden sm:block">
+          <span class="material-symbols-outlined absolute left-s12 top-1/2 -translate-y-1/2 text-slate-gray text-body-lg" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search events or attendees…" class="w-full rounded-full border border-hairline bg-fog-white pl-s40 pr-s16 py-s8 font-label text-label-sm text-ink-black placeholder:text-smoke-gray focus:border-ink-black focus:ring-0">
+        </div>
+        <button type="button" aria-label="Notifications" class="w-s40 h-s40 rounded-full border border-hairline bg-paper-white flex items-center justify-center text-ink-black hover:bg-mist-gray">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">notifications</span>
+        </button>
+        <a href="#create-event" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-s8 rounded-full bg-ink-black text-paper-white px-s20 py-s8 font-body text-body-md hover:opacity-90">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="body-md">Create event</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="p-s32 max-w-[1200px] w-full mx-auto flex flex-col gap-s32">
+      <!-- Welcome Header -->
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-s16">
+        <div>
+          <h1 class="font-heading text-heading text-ink-black mb-s4" data-design-text-token="heading">Good morning, Tech Innovators Society</h1>
+          <p class="font-body text-body text-slate-gray" data-design-text-token="body">Here’s what’s happening with your events.</p>
+        </div>
+        <div class="flex items-center gap-s12">
+          <a href="#participants" class="rounded-full border border-ink-black bg-transparent text-ink-black px-s16 py-s8 font-label text-label-sm hover:bg-mist-gray">Manage participants</a>
+          <a href="#analytics" class="rounded-full border border-hairline bg-paper-white text-ink-black px-s16 py-s8 font-label text-label-sm hover:bg-mist-gray">View analytics</a>
+        </div>
+      </section>
+
+      <!-- Four Primary Metric Cards -->
+      <section aria-label="Key metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-s20 items-stretch">
+        <article class="rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col justify-between gap-s12">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-slate-gray">Total Events</span>
+            <span class="font-label text-label-sm text-sienna-brown tabular-nums">+3 vs last Q</span>
+          </div>
+          <p class="font-subheading text-heading-sm text-ink-black tabular-nums">18</p>
+        </article>
+
+        <article class="rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col justify-between gap-s12">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-slate-gray">Active Events</span>
+            <span class="font-label text-label-sm text-sienna-brown tabular-nums">Live now</span>
+          </div>
+          <p class="font-subheading text-heading-sm text-ink-black tabular-nums">4</p>
+        </article>
+
+        <article class="rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col justify-between gap-s12">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-slate-gray">Total Registrations</span>
+            <span class="font-label text-label-sm text-sienna-brown tabular-nums">↑ 28%</span>
+          </div>
+          <p class="font-subheading text-heading-sm text-ink-black tabular-nums">4,820</p>
+        </article>
+
+        <article class="rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col justify-between gap-s12">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-slate-gray">Upcoming Events</span>
+            <span class="font-label text-label-sm text-slate-gray tabular-nums">Next 60 days</span>
+          </div>
+          <p class="font-subheading text-heading-sm text-ink-black tabular-nums">6</p>
+        </article>
+      </section>
+
+      <!-- Registration Activity + Upcoming Events -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-s24">
+        <!-- Registration Activity Chart -->
+        <div class="lg:col-span-7 rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col justify-between gap-s20">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-body text-body-lg font-medium text-ink-black">Registration activity</h2>
+              <p class="font-label text-label-sm text-slate-gray">Daily sign-ups across all published events</p>
+            </div>
+            <span class="rounded-full bg-mist-gray px-s12 py-s4 font-label text-label-sm text-ink-black">Last 30 days</span>
+          </div>
+
+          <svg viewBox="0 0 540 160" class="w-full h-40 overflow-visible" aria-label="30-day registration trend">
+            <path d="M0 132 C 45 128, 70 108, 110 112 C 150 116, 180 76, 225 82 C 270 88, 305 42, 355 48 C 405 54, 445 20, 536 12" fill="none" stroke="#5d2a1a" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="536" cy="12" r="4" fill="#5d2a1a"></circle>
+          </svg>
+
+          <div class="flex items-center justify-between font-label text-label-sm text-ash-gray border-t border-hairline pt-s12">
+            <span>Sep 10</span>
+            <span>Sep 20</span>
+            <span>Sep 30</span>
+            <span>Oct 10</span>
+          </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="lg:col-span-5 rounded-2xl bg-paper-white border border-hairline p-s24 flex flex-col gap-s16">
+          <div class="flex items-center justify-between">
+            <h2 class="font-body text-body-lg font-medium text-ink-black">Upcoming events</h2>
+            <a href="#events" class="font-label text-label-sm text-ink-black hover:underline">View all →</a>
+          </div>
+
+          <div class="flex flex-col divide-y divide-hairline">
+            <div class="py-s12 flex items-center justify-between gap-s12">
+              <div class="min-w-0">
+                <p class="font-body text-body-md font-medium text-ink-black truncate">National Technology Summit 2027</p>
+                <p class="font-label text-label-sm text-slate-gray">Oct 14, 2027 · San Francisco</p>
+              </div>
+              <span class="font-label text-label-sm text-ink-black tabular-nums shrink-0">842 / 1,000</span>
+            </div>
+
+            <div class="py-s12 flex items-center justify-between gap-s12">
+              <div class="min-w-0">
+                <p class="font-body text-body-md font-medium text-ink-black truncate">AI &amp; Innovation Conference</p>
+                <p class="font-label text-label-sm text-slate-gray">Nov 03, 2027 · Austin</p>
+              </div>
+              <span class="font-label text-label-sm text-ink-black tabular-nums shrink-0">415 / 500</span>
+            </div>
+
+            <div class="py-s12 flex items-center justify-between gap-s12">
+              <div class="min-w-0">
+                <p class="font-body text-body-md font-medium text-ink-black truncate">University Hackathon 2027</p>
+                <p class="font-label text-label-sm text-slate-gray">Nov 19, 2027 · Online</p>
+              </div>
+              <span class="font-label text-label-sm text-ink-black tabular-nums shrink-0">290 / 350</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Registrations Table -->
+      <section class="flex flex-col gap-s16">
+        <div class="flex items-center justify-between">
+          <h2 class="font-body text-body-lg font-medium text-ink-black">Recent registrations</h2>
+          <a href="#participants" class="font-label text-label-sm text-ink-black hover:underline">Export CSV →</a>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-2xl border border-hairline bg-paper-white">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline bg-fog-white">
+                <th scope="col" class="px-s20 py-s12 font-label text-label-sm font-medium text-slate-gray">Registration ID</th>
+                <th scope="col" class="px-s20 py-s12 font-label text-label-sm font-medium text-slate-gray">Participant</th>
+                <th scope="col" class="px-s20 py-s12 font-label text-label-sm font-medium text-slate-gray">Event</th>
+                <th scope="col" class="px-s20 py-s12 font-label text-label-sm font-medium text-slate-gray">Ticket</th>
+                <th scope="col" class="px-s20 py-s12 font-label text-label-sm font-medium text-slate-gray">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              <tr class="hover:bg-fog-white">
+                <td class="px-s20 py-s16 font-mono text-mono-sm text-slate-gray tabular-nums">GTH-2027-8841</td>
+                <td class="px-s20 py-s16 font-body text-body-md text-ink-black">Maya Lin</td>
+                <td class="px-s20 py-s16 font-body text-body-md text-slate-gray">National Technology Summit 2027</td>
+                <td class="px-s20 py-s16 font-label text-label-sm text-ink-black">General Pass · Free</td>
+                <td class="px-s20 py-s16"><span class="rounded-full bg-mist-gray px-s12 py-s4 font-label text-label-sm text-ink-black">Confirmed</span></td>
+              </tr>
+              <tr class="hover:bg-fog-white">
+                <td class="px-s20 py-s16 font-mono text-mono-sm text-slate-gray tabular-nums">GTH-2027-8840</td>
+                <td class="px-s20 py-s16 font-body text-body-md text-ink-black">David Okafor</td>
+                <td class="px-s20 py-s16 font-body text-body-md text-slate-gray">AI &amp; Innovation Conference</td>
+                <td class="px-s20 py-s16 font-label text-label-sm text-ink-black">Student Pass · Free</td>
+                <td class="px-s20 py-s16"><span class="rounded-full bg-blush-peach px-s12 py-s4 font-label text-label-sm text-sienna-brown">Checked in</span></td>
+              </tr>
+              <tr class="hover:bg-fog-white">
+                <td class="px-s20 py-s16 font-mono text-mono-sm text-slate-gray tabular-nums">GTH-2027-8839</td>
+                <td class="px-s20 py-s16 font-body text-body-md text-ink-black">Sofia Alvarez</td>
+                <td class="px-s20 py-s16 font-body text-body-md text-slate-gray">University Hackathon 2027</td>
+                <td class="px-s20 py-s16 font-label text-label-sm text-ink-black">General Pass · Free</td>
+                <td class="px-s20 py-s16"><span class="rounded-full bg-mist-gray px-s12 py-s4 font-label text-label-sm text-ink-black">Confirmed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

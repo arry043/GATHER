@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATHER — Editorial Event Management &amp; Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-black': '#17191c',
+        'paper-white': '#ffffff',
+        'mist-gray': '#f2f2f3',
+        'fog-white': '#fafafb',
+        'slate-gray': '#6c707a',
+        'ash-gray': '#6b6b6d',
+        'smoke-gray': '#a3a6af',
+        'blush-peach': '#fbe1d1',
+        'sienna-brown': '#5d2a1a',
+        'hairline': '#ececec',
+        'light-primary': '#17191c',
+        'light-on-primary': '#ffffff',
+        'light-surface': '#ffffff',
+        'light-on-surface': '#17191c',
+        'light-surface-container': '#f2f2f3',
+        'light-on-surface-container': '#17191c',
+        'light-surface-container-low': '#fafafb',
+        'light-accent': '#fbe1d1',
+        'light-on-accent': '#5d2a1a',
+        'light-outline': '#ececec',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        's4': '4px',
+        's8': '8px',
+        's12': '12px',
+        's16': '16px',
+        's20': '20px',
+        's24': '24px',
+        's28': '28px',
+        's32': '32px',
+        's40': '40px',
+        's64': '64px',
+        's80': '80px',
+        's96': '96px',
+        's124': '124px',
+        's128': '128px',
+        's160': '160px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'heading': ['"Source Serif 4"', 'sans-serif'],
+        'subheading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['90px', { lineHeight: '1.3', letterSpacing: '-2.25px', fontWeight: '400' }],
+        'display-mobile': ['32px', { lineHeight: '1.25', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'heading-lg': ['64px', { lineHeight: '1.3', letterSpacing: '-0.96px', fontWeight: '400' }],
+        'heading-lg-mobile': ['28px', { lineHeight: '1.25', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'heading': ['44px', { lineHeight: '1.3', letterSpacing: '-0.66px', fontWeight: '400' }],
+        'heading-mobile': ['24px', { lineHeight: '1.3', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'heading-sm': ['26px', { lineHeight: '1.18', letterSpacing: '-0.23px', fontWeight: '500' }],
+        'subheading': ['22px', { lineHeight: '1.5', letterSpacing: '-0.16px', fontWeight: '400' }],
+        'body-lg': ['20px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['17px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.45', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['15px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Source+Code+Pro:wght@400&amp;family=Source+Serif+4:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-paper-white text-ink-black font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Transparent Top Navigation -->
+  <header class="w-full max-w-[1200px] mx-auto px-s32 py-s24 flex items-center justify-between gap-s24">
+    <a href="#" class="font-body text-body-lg font-medium tracking-tight text-ink-black">GATHER</a>
+
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-s32">
+      <a href="#features" class="font-body text-body-md text-ink-black hover:underline">Product</a>
+      <a href="#explore" class="font-body text-body-md text-ink-black hover:underline">Explore Events</a>
+      <a href="#how-it-works" class="font-body text-body-md text-ink-black hover:underline">How It Works</a>
+      <a href="#pricing" class="font-body text-body-md text-ink-black hover:underline">Pricing</a>
+      <a href="#about" class="font-body text-body-md text-ink-black hover:underline">About</a>
+    </nav>
+
+    <div class="flex items-center gap-s16">
+      <a href="#login" class="font-body text-body-md text-ink-black hover:underline">Log in</a>
+      <!-- COMPONENT: button-primary -->
+      <a href="#signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-ink-black text-paper-white border border-ink-black px-s20 py-s8 font-body text-body-md transition-colors duration-state-change hover:opacity-90">
+        <span data-design-text-token="body-md">Get started</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Floating Product Artifacts -->
+  <main>
+    <section class="w-full max-w-[1200px] mx-auto px-s32 pt-s64 pb-s96 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-s32 items-center">
+
+        <!-- Left Floating Artifacts -->
+        <div class="hidden lg:flex lg:col-span-3 flex-col gap-s24">
+          <!-- Floating Artifact: Ticket Tier Table -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-paper-white p-s20 border border-hairline shadow-[0_0_0_1px_rgba(4,23,43,0.05),0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)]">
+            <div class="flex items-center justify-between mb-s12">
+              <span class="font-label text-label-sm text-ink-black" data-design-text-token="label-sm">Ticket tiers</span>
+              <span class="font-label text-label-sm text-slate-gray" data-design-text-token="label-sm">Free</span>
+            </div>
+            <div class="divide-y divide-hairline">
+              <div class="py-s8 flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink-black">General Pass</span>
+                <span class="font-label text-label-sm text-slate-gray tabular-nums">640 / 750</span>
+              </div>
+              <div class="py-s8 flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink-black">Student Pass</span>
+                <span class="font-label text-label-sm text-slate-gray tabular-nums">202 / 250</span>
+              </div>
+              <div class="py-s8 flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink-black">VIP Pass</span>
+                <span class="font-label text-label-sm text-sienna-brown tabular-nums">Sold out</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Artifact: Live Check-in Avatar Bubble -->
+          <div class="rounded-xl bg-paper-white p-s16 border border-hairline shadow-[0_0_0_1px_rgba(4,23,43,0.05),0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] flex items-center gap-s12">
+            <div class="w-s40 h-s40 rounded-full bg-blush-peach text-sienna-brown flex items-center justify-center font-label text-label-sm font-medium shrink-0">ML</div>
+            <div class="min-w-0">
+              <p class="font-label text-label-sm font-medium text-ink-black">Maya Lin checked in</p>
+              <p class="font-mono text-mono-sm text-slate-gray tabular-nums">GTH-2027-8841 · 2m ago</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Editorial Headline -->
+        <div class="lg:col-span-6 text-center flex flex-col items-center gap-s24 py-s24">
+          <span class="font-label text-label-sm text-ash-gray" data-design-text-token="label-sm">Event Management &amp; Registration SaaS</span>
+          <h1 class="font-display text-heading-lg md:text-display text-ink-black text-balance" data-design-text-token="display">
+            Events, <em class="italic">composed</em> on warm paper.
+          </h1>
+          <p class="font-body text-body text-slate-gray max-w-prose text-pretty" data-design-text-token="body">
+            Build editorial event websites without code, configure dynamic registration forms, issue QR tickets, and manage attendees from one quiet workspace.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-s12 pt-s8">
+            <a href="#create" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-ink-black text-paper-white border border-ink-black px-s24 py-s12 font-body text-body-md transition-colors duration-state-change hover:opacity-90">
+              <span data-design-text-token="body-md">Get started</span>
+            </a>
+            <a href="#demo" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-transparent text-ink-black border border-ink-black px-s24 py-s12 font-body text-body-md transition-colors duration-state-change hover:bg-mist-gray">
+              <span data-design-text-token="body-md">Explore events</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Floating Artifacts -->
+        <div class="hidden lg:flex lg:col-span-3 flex-col gap-s24">
+          <!-- Floating Artifact: Registrations Stat Card with Gestural Chart -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-paper-white p-s20 border border-hairline shadow-[0_0_0_1px_rgba(4,23,43,0.05),0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)]">
+            <div class="flex items-baseline justify-between mb-s4">
+              <span class="font-label text-label-sm text-slate-gray" data-design-text-token="label-sm">Registrations</span>
+              <span class="font-label text-label-sm text-sienna-brown tabular-nums">↑ 5.5x</span>
+            </div>
+            <p class="font-body text-heading-sm text-ink-black tabular-nums mb-s12" data-design-text-token="heading-sm">2,418</p>
+            <svg viewBox="0 0 220 56" class="w-full h-14 overflow-visible" aria-label="Registration growth chart">
+              <path d="M2 48 C 35 46, 55 34, 85 36 C 115 38, 138 18, 165 14 C 185 11, 202 6, 218 4" fill="none" stroke="#5d2a1a" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="218" cy="4" r="3.5" fill="#5d2a1a"></circle>
+            </svg>
+            <div class="flex justify-between text-label-sm text-ash-gray pt-s8">
+              <span>Aug</span>
+              <span>Sep</span>
+              <span>Oct</span>
+              <span>Nov</span>
+            </div>
+          </div>
+
+          <!-- Floating Artifact: AI Event Composer -->
+          <div class="rounded-lg bg-paper-white p-s16 border border-hairline shadow-[0_0_0_1px_rgba(4,23,43,0.05),0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] flex items-center justify-between gap-s12">
+            <span class="font-body text-body-md text-slate-gray">Draft summit schedule…</span>
+            <button type="button" aria-label="Generate with AI" class="w-s40 h-s40 rounded-full bg-ink-black text-paper-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Alternating Fog White Section: Core Platform Capabilities -->
+    <section id="features" class="w-full bg-fog-white py-s80">
+      <div class="max-w-[1200px] mx-auto px-s32">
+        <div class="max-w-2xl mb-s40">
+          <span class="font-label text-label-sm text-ash-gray block mb-s8">Platform</span>
+          <h2 class="font-heading text-heading md:text-heading-lg text-ink-black text-balance mb-s16" data-design-text-token="heading-lg">
+            Everything an organizer needs, <em class="italic">without</em> the clutter.
+          </h2>
+          <p class="font-body text-body text-slate-gray" data-design-text-token="body">
+            Designed for universities, conferences, and communities running high-attendance events from first draft to venue check-in.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-s24 items-stretch">
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-2xl bg-mist-gray p-s24 flex flex-col justify-between gap-s20 h-full">
+            <div>
+              <span class="font-label text-label-sm text-ash-gray block mb-s8" data-design-text-token="label-sm">No-Code Studio</span>
+              <h3 class="font-body text-body-lg font-medium text-ink-black mb-s8" data-design-text-token="body-lg">Landing Page Builder</h3>
+              <p class="font-body text-body-md text-ink-black" data-design-text-token="body-md">
+                Switch between Editorial, Conference, and Creative templates. Reorder speakers, schedules, and FAQs with live device previews.
+              </p>
+            </div>
+            <a href="#builder" class="font-body text-body-md text-ink-black hover:underline">Open builder →</a>
+          </article>
+
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-2xl bg-mist-gray p-s24 flex flex-col justify-between gap-s20 h-full">
+            <div>
+              <span class="font-label text-label-sm text-ash-gray block mb-s8" data-design-text-token="label-sm">Dynamic Intake</span>
+              <h3 class="font-body text-body-lg font-medium text-ink-black mb-s8" data-design-text-token="body-lg">Registration Form Builder</h3>
+              <p class="font-body text-body-md text-ink-black" data-design-text-token="body-md">
+                Configure custom fields, validation rules, and free ticket tiers with automatic capacity caps and waitlist handoff.
+              </p>
+            </div>
+            <a href="#forms" class="font-body text-body-md text-ink-black hover:underline">Configure forms →</a>
+          </article>
+
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-2xl bg-mist-gray p-s24 flex flex-col justify-between gap-s20 h-full">
+            <div>
+              <span class="font-label text-label-sm text-ash-gray block mb-s8" data-design-text-token="label-sm">On-Site Operations</span>
+              <h3 class="font-body text-body-lg font-medium text-ink-black mb-s8" data-design-text-token="body-lg">QR Tickets &amp; Check-in</h3>
+              <p class="font-body text-body-md text-ink-black" data-design-text-token="body-md">
+                Issue downloadable QR passes on registration and scan attendees at the door from any smartphone or tablet.
+              </p>
+            </div>
+            <a href="#checkin" class="font-body text-body-md text-ink-black hover:underline">Explore check-in →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paper White Section: Single Editorial Blush Peach Spotlight -->
+    <section id="explore" class="w-full bg-paper-white py-s80">
+      <div class="max-w-[1200px] mx-auto px-s32">
+        <article data-component-id="card-accent-peach" data-component-type="card" data-component-variant="filled" class="rounded-2xl bg-blush-peach p-s40 grid grid-cols-1 lg:grid-cols-12 gap-s32 items-center">
+          <div class="lg:col-span-8">
+            <span class="font-label text-label-sm text-sienna-brown block mb-s12" data-design-text-token="label-sm">Customer spotlight</span>
+            <h2 class="font-heading text-heading text-sienna-brown mb-s16" data-design-text-token="heading">
+              “We launched National Technology Summit 2027 in one afternoon and checked in 1,400 attendees with zero lines.”
+            </h2>
+            <p class="font-body text-body-md text-sienna-brown" data-design-text-token="body-md">
+              Elena Vance, Program Director at Tech Innovators Society
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <a href="#story" class="inline-flex items-center justify-center rounded-full bg-ink-black text-paper-white px-s24 py-s12 font-body text-body-md hover:opacity-90">
+              Read the story →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full border-t border-hairline bg-paper-white py-s40">
+    <div class="max-w-[1200px] mx-auto px-s32 flex flex-col sm:flex-row items-center justify-between gap-s16">
+      <span class="font-body text-body-md font-medium text-ink-black">GATHER</span>
+      <p class="font-label text-label-sm text-slate-gray">Editorial event management for organizations, universities, and communities.</p>
+      <div class="flex items-center gap-s24 font-label text-label-sm text-slate-gray">
+        <a href="#privacy" class="hover:text-ink-black">Privacy</a>
+        <a href="#terms" class="hover:text-ink-black">Terms</a>
+        <a href="#admin" class="hover:text-ink-black">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>
