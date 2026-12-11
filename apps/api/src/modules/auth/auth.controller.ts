@@ -41,34 +41,44 @@ export class AuthController {
     private readonly configService: ConfigService<ApiEnv, true>,
   ) {}
 
+  private getCookieOptions(expiresAt?: Date) {
+    const isProd = this.configService.get('NODE_ENV', { infer: true }) === 'production';
+    const sameSite = this.configService.get('COOKIE_SAME_SITE', { infer: true });
+    const domain = this.configService.get('COOKIE_DOMAIN', { infer: true })?.trim() || undefined;
+    const secure = isProd || sameSite === 'none';
+
+    return {
+      sameSite,
+      secure,
+      domain,
+      path: '/',
+      ...(expiresAt ? { expires: expiresAt } : {}),
+    } as const;
+  }
+
   private setAuthCookies(
     res: Response,
     sessionToken: string,
     csrfToken: string,
     expiresAt: Date,
   ): void {
-    const isProd = this.configService.get('NODE_ENV', { infer: true }) === 'production';
+    const opts = this.getCookieOptions(expiresAt);
 
     res.cookie(SESSION_COOKIE_NAME, sessionToken, {
+      ...opts,
       httpOnly: true,
-      sameSite: 'lax',
-      secure: isProd,
-      path: '/',
-      expires: expiresAt,
     });
 
     res.cookie(CSRF_COOKIE_NAME, csrfToken, {
+      ...opts,
       httpOnly: false,
-      sameSite: 'lax',
-      secure: isProd,
-      path: '/',
-      expires: expiresAt,
     });
   }
 
   private clearAuthCookies(res: Response): void {
-    res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
-    res.clearCookie(CSRF_COOKIE_NAME, { path: '/' });
+    const opts = this.getCookieOptions();
+    res.clearCookie(SESSION_COOKIE_NAME, opts);
+    res.clearCookie(CSRF_COOKIE_NAME, opts);
   }
 
   @Post('register')
